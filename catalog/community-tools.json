@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "description": "Danh mục công cụ cộng đồng, MCP Server và Skill đã được phân loại mức độ tin cậy để AI đề xuất & hỗ trợ cài đặt an toàn cho nhân sự công ty.",
+  "trust_tiers": {
+    "official": "Chính chủ từ nhà phát hành (Anthropic, ModelContextProtocol, Microsoft, Notion, GitHub, Atlassian...). An toàn cao.",
+    "verified_community": "Công cụ mã nguồn mở phổ biến rộng rãi trong cộng đồng, nên kiểm tra quyền truy cập trước khi dùng với dữ liệu thật.",
+    "requires_it_review": "Cần bộ phận IT / AI Automation duyệt quyền kết nối trước khi áp dụng trên dữ liệu nội bộ công ty."
+  },
+  "tools": [
+    {
+      "id": "mcp-filesystem",
+      "name": "Filesystem MCP Server",
+      "category": "mcp",
+      "trust_tier": "official",
+      "description": "Cho phép AI đọc, tìm kiếm và sắp xếp file cục bộ trong thư mục được cấp phép (đặc biệt hữu ích cho Claude Desktop).",
+      "matches_tools": ["file", "folder", "word", "excel", "pdf", "local", "tai lieu", "bao cao"],
+      "matches_departments": ["admin", "sales", "hr", "marketing", "finance", "ops", "it", "all"],
+      "solves_tasks": ["gom tai lieu", "phan loai file", "doc bao cao nhieu file", "tong hop ho so"],
+      "requires_auth": "Không cần API key (chỉ cấp đường dẫn thư mục cho phép)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "filesystem",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "./workspace"]
+      },
+      "security_note": "Chỉ cấp quyền vào thư mục ./workspace, KHÔNG cấp quyền toàn ổ đĩa C:/ hay /home."
+    },
+    {
+      "id": "mcp-google-workspace",
+      "name": "Google Workspace MCP (Drive, Docs, Sheets, Gmail, Calendar)",
+      "category": "mcp",
+      "trust_tier": "requires_it_review",
+      "description": "Kết nối AI trực tiếp với Google Drive, Docs, Sheets, Gmail và Calendar để đọc tài liệu, tổng hợp bảng tính, soạn email nháp và kiểm tra lịch họp.",
+      "matches_tools": ["gmail", "google drive", "google docs", "google sheets", "google calendar", "workspace", "gg sheet", "gg doc"],
+      "matches_departments": ["admin", "sales", "hr", "marketing", "finance", "ops"],
+      "solves_tasks": ["soan email", "doc google sheet", "tong hop google docs", "quan ly lich hop", "tim file tren drive"],
+      "requires_auth": "Google OAuth 2.0 (khuyên dùng plugin chính thức trên Antigravity hoặc OAuth App do IT công ty cấp)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "google-workspace",
+        "command": "uvx",
+        "args": ["workspace-mcp"],
+        "env": {
+          "GOOGLE_OAUTH_CLIENT_ID": "${GOOGLE_OAUTH_CLIENT_ID}",
+          "GOOGLE_OAUTH_CLIENT_SECRET": "${GOOGLE_OAUTH_CLIENT_SECRET}"
+        }
+      },
+      "security_note": "Gói `workspace-mcp` là công cụ cộng đồng; ưu tiên plugin Google Workspace chính chủ trên Antigravity/Claude hoặc OAuth App do IT công ty cấp. Nên bật chế độ chỉ đọc hoặc chỉ tạo bản nháp (Draft) Gmail thay vì tự động gửi thẳng."
+    },
+    {
+      "id": "mcp-notion",
+      "name": "Notion Official MCP Server",
+      "category": "mcp",
+      "trust_tier": "official",
+      "description": "Đọc/cập nhật trang tài liệu, wiki nội bộ và cơ sở dữ liệu công việc trên Notion.",
+      "matches_tools": ["notion", "wiki", "sop", "quan ly cong viec"],
+      "matches_departments": ["admin", "hr", "marketing", "ops", "product", "it"],
+      "solves_tasks": ["cap nhat wiki", "tao bien ban hop len notion", "theo doi tien do du an", "tra cuu quy trinh noi bo"],
+      "requires_auth": "NOTION_TOKEN (Notion Internal Integration Secret — chỉ share đúng các trang cần thiết)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "notion",
+        "command": "npx",
+        "args": ["-y", "@notionhq/notion-mcp-server"],
+        "env": {
+          "NOTION_TOKEN": "${NOTION_TOKEN}"
+        }
+      },
+      "security_note": "Chỉ cấp quyền Integration cho đúng các trang/database không chứa dữ liệu Đèn Đỏ."
+    },
+    {
+      "id": "mcp-slack",
+      "name": "Slack MCP Server",
+      "category": "mcp",
+      "trust_tier": "requires_it_review",
+      "description": "Tóm tắt các kênh Slack dài, trích xuất đầu việc từ tin nhắn nhóm và soạn thông báo nội bộ.",
+      "matches_tools": ["slack", "chat noi bo", "thong bao"],
+      "matches_departments": ["ops", "product", "it", "marketing", "sales", "admin"],
+      "solves_tasks": ["tom tat tin nhan nhom", "gom tien do tu slack", "nhac viec nhom"],
+      "requires_auth": "SLACK_BOT_TOKEN & SLACK_TEAM_ID (do Admin Slack cấp)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "slack",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-slack"],
+        "env": {
+          "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+          "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+        }
+      },
+      "security_note": "Lưu ý: gói npm `@modelcontextprotocol/server-slack` chỉ mang tính tham khảo (archived/legacy). Khi triển khai production, hãy ưu tiên Slack MCP/plugin chính thức hoặc connector do Admin Slack duyệt. Chỉ mời Bot vào các kênh công khai/dự án được phép, không thêm vào kênh HR/Lương/Bí mật."
+    },
+    {
+      "id": "mcp-atlassian",
+      "name": "Atlassian MCP (Jira & Confluence)",
+      "category": "mcp",
+      "trust_tier": "official",
+      "description": "Tự động tạo/tóm tắt ticket Jira, rà soát sprint chậm tiến độ và tra cứu tài liệu Confluence.",
+      "matches_tools": ["jira", "confluence", "atlassian", "sprint", "ticket", "issue"],
+      "matches_departments": ["it", "product", "ops"],
+      "solves_tasks": ["bao cao sprint", "tao ticket tu bien ban hop", "tra cuu tai lieu ky thuat"],
+      "requires_auth": "Atlassian OAuth / API Token (dùng Remote MCP chính thức của Atlassian hoặc mcp-atlassian)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "atlassian",
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"]
+      },
+      "security_note": "Đăng nhập qua luồng OAuth chính chủ Atlassian để thừa hưởng đúng phân quyền hiện tại của nhân viên."
+    },
+    {
+      "id": "mcp-github",
+      "name": "GitHub Official MCP Server",
+      "category": "mcp",
+      "trust_tier": "official",
+      "description": "Quản lý repository, review Pull Request, tổng hợp changelog và tạo Issue tự động.",
+      "matches_tools": ["github", "git", "code", "pr", "pull request"],
+      "matches_departments": ["it", "engineering", "data", "automation"],
+      "solves_tasks": ["review code", "viet release note", "quan ly issue", "tu dong hoa repo"],
+      "requires_auth": "GITHUB_PERSONAL_ACCESS_TOKEN (chỉ cấp scope tối thiểu cần thiết) hoặc plugin GitHub tích hợp sẵn",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "github",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-github"],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+        }
+      },
+      "security_note": "Lưu ý: gói npm `@modelcontextprotocol/server-github` chỉ mang tính tham khảo (archived/legacy). Khi triển khai production, ưu tiên GitHub MCP chính thức (`github/github-mcp-server`) hoặc plugin tích hợp sẵn với Fine-grained PAT giới hạn đúng repository cần làm việc."
+    },
+    {
+      "id": "mcp-playwright",
+      "name": "Playwright Official MCP (Tự động hóa trình duyệt)",
+      "category": "mcp",
+      "trust_tier": "official",
+      "description": "Cho phép AI mở trình duyệt, kiểm tra giao diện web, thu thập thông tin công khai hoặc hỗ trợ kiểm thử tự động.",
+      "matches_tools": ["browser", "web", "trinh duyet", "portal", "thu thap thong tin", "doi thu", "qa", "test"],
+      "matches_departments": ["marketing", "sales", "ops", "it", "qa"],
+      "solves_tasks": ["nghien cuu doi thu", "kiem thu giao dien", "lay du lieu web cong khai", "theo doi gia"],
+      "requires_auth": "Không cần API key (cần Node.js + trình duyệt Playwright)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "playwright",
+        "command": "npx",
+        "args": ["-y", "@playwright/mcp@latest"]
+      },
+      "security_note": "Không dùng để vượt CAPTCHA hay tự động đăng nhập tài khoản ngân hàng/nội bộ nhạy cảm khi chưa có giám sát."
+    },
+    {
+      "id": "mcp-postgres-readonly",
+      "name": "PostgreSQL / SQL MCP (Chỉ đọc — Phân tích dữ liệu)",
+      "category": "mcp",
+      "trust_tier": "requires_it_review",
+      "description": "Hỏi đáp trực tiếp dữ liệu kinh doanh bằng tiếng Việt trên cơ sở dữ liệu ở chế độ CHỈ ĐỌC (Read-only).",
+      "matches_tools": ["sql", "postgres", "database", "bi", "powerbi", "metabase", "du lieu lon"],
+      "matches_departments": ["finance", "ops", "sales", "data", "it"],
+      "solves_tasks": ["truy van bao cao", "phan tich doanh so", "kiem tra ton kho", "doi soat du lieu"],
+      "requires_auth": "POSTGRES_READONLY_URL (bắt buộc dùng tài khoản DB chỉ có quyền SELECT)",
+      "supported_ades": ["antigravity", "claude-code", "claude-desktop", "cursor", "windsurf"],
+      "mcp_config": {
+        "server_name": "postgres-readonly",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-postgres", "${POSTGRES_READONLY_URL}"]
+      },
+      "security_note": "Lưu ý: gói npm `@modelcontextprotocol/server-postgres` chỉ mang tính tham khảo (archived/legacy). Khi triển khai production, ưu tiên Postgres MCP chính thức/được duy trì và BẮT BUỘC dùng user database chỉ đọc (SELECT-only), không kết nối bảng chứa PII/mật khẩu chưa ẩn danh."
+    },
+    {
+      "id": "cli-office-kit",
+      "name": "Python Office & Document Toolkit (Excel, PDF, Word, Markdown)",
+      "category": "cli_python",
+      "trust_tier": "verified_community",
+      "description": "Bộ thư viện Python chuẩn giúp AI đọc/xử lý hàng loạt file Excel (.xlsx), PDF, Word (.docx), PowerPoint (.pptx) cục bộ mà KHÔNG cần đẩy file lên server bên thứ ba.",
+      "matches_tools": ["excel", "csv", "pdf", "word", "docx", "pptx", "slide", "hop dong", "hoa don", "bao gia"],
+      "matches_departments": ["admin", "finance", "hr", "sales", "ops", "marketing", "all"],
+      "solves_tasks": ["doc nhieu file pdf", "tong hop nhieu file excel", "so sanh bao gia", "chuyen doi dinh dang tai lieu", "loc cv"],
+      "requires_auth": "Không cần tài khoản — chạy 100% cục bộ trên máy",
+      "supported_ades": ["antigravity", "claude-code", "cursor", "windsurf"],
+      "install_command": "python3 -m pip install --user markitdown openpyxl pandas pypdf python-docx",
+      "install_args": ["python", "-m", "pip", "install", "--user", "markitdown", "openpyxl", "pandas", "pypdf", "python-docx"],
+      "security_note": "Xử lý file hoàn toàn cục bộ bằng Python; rất phù hợp để ẩn danh hóa dữ liệu trước khi phân tích."
+    },
+    {
+      "id": "community-anthropic-skills",
+      "name": "Kho Skill Chuẩn Mở Cộng Đồng (Anthropic Official Skills: docx, pdf, xlsx, pptx...)",
+      "category": "community_skill",
+      "trust_tier": "official",
+      "description": "Bộ SKILL.md chính chủ từ cộng đồng mở (github.com/anthropics/skills) giúp AI tạo/chỉnh sửa file Word, Excel có công thức, PDF, PowerPoint chuẩn đẹp và chuyên nghiệp.",
+      "matches_tools": ["word", "excel", "pdf", "powerpoint", "slide", "bao cao", "de xuat"],
+      "matches_departments": ["admin", "sales", "hr", "marketing", "finance", "ops", "all"],
+      "solves_tasks": ["tao file excel chuan", "tao slide thuyet trinh", "xuat tai lieu word dep", "xu ly pdf"],
+      "requires_auth": "Không cần API key (mã nguồn mở trên GitHub)",
+      "supported_ades": ["antigravity", "claude-code", "cursor", "windsurf", "claude-web"],
+      "reference_url": "https://github.com/anthropics/skills",
+      "security_note": "Luôn chạy `python3 scripts/onboard.py --audit-skill <duong_dan_SKILL.md>` trước khi cài bất kỳ Skill nào từ internet."
+    },
+    {
+      "id": "platform-n8n-bridge",
+      "name": "n8n Workflow Automation (Cầu nối tự động hóa chạy ngầm 24/7)",
+      "category": "automation_platform",
+      "trust_tier": "verified_community",
+      "description": "Khi công việc cần chạy tự động theo lịch (ví dụ: 8h sáng mỗi thứ Hai tự gom dữ liệu CRM gửi Slack/Email) mà không cần người mở AI App, chuyển giao sang n8n / Make / Zapier cùng team AI Automation.",
+      "matches_tools": ["crm", "hubspot", "zalo", "erp", "sap", "lark", "webhook", "tu dong chay ngam", "theo lich"],
+      "matches_departments": ["ops", "sales", "marketing", "finance", "hr", "it"],
+      "solves_tasks": ["chay bao cao dinh ky tu dong", "dong bo du lieu giua 2 phan mem", "canh bao tu dong", "nhap lieu tu dong"],
+      "requires_auth": "Triển khai cùng AI Automation Engineer của công ty",
+      "supported_ades": ["antigravity", "claude-code", "chatgpt", "claude-web"],
+      "reference_url": "https://n8n.io",
+      "security_note": "Mọi luồng kết nối API nội bộ chạy ngầm cần được AI Automation Engineer rà soát phân quyền & log lỗi."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "scene": "hook",
+    "original": "Mỗi tuần, đội ngũ của bạn đang mất bao nhiêu giờ cho những việc lặp lại? Gom báo cáo Excel, viết biên bản họp, trả lời email… làm hoàn toàn bằng tay.",
+    "vi_tts_phonetic": "Mỗi tuần, đội ngũ của bạn đang mất bao nhiêu giờ cho những việc lặp lại? Gom báo cáo ích xeo, viết biên bản họp, trả lời i meo… làm hoàn toàn bằng tay.",
+    "audio_seconds": 7.06,
+    "scene_frames": 229
+  },
+  {
+    "scene": "bigPicture",
+    "original": "Muốn áp dụng AI, nhưng học qua slide thì dài và nhanh quên. Còn dùng Chatbot thì phải copy-paste thủ công, mở chat mới lại phải dạy lại từ đầu.",
+    "vi_tts_phonetic": "Muốn áp dụng ây ai, nhưng học qua sờ lai thì dài và nhanh quên. Còn dùng chát bót thì phải cóp pi pết thủ công, mở chát mới lại phải dạy lại từ đầu.",
+    "audio_seconds": 6.82,
+    "scene_frames": 221
+  },
+  {
+    "scene": "magicDemo",
+    "original": "Giải pháp của chúng tôi: đừng học AI qua slide. Hãy nói chuyện trực tiếp với chính AI. Chỉ sau một câu lệnh, AI vừa kèm cặp một một, vừa tự cài đặt trợ lý riêng theo đúng công việc của bạn.",
+    "vi_tts_phonetic": "Giải pháp của chúng tôi: đừng học ây ai qua sờ lai. Hãy nói chuyện trực tiếp với chính ây ai. Chỉ sau một câu lệnh, ây ai vừa kèm cặp một một, vừa tự cài đặt trợ lý riêng theo đúng công việc của bạn.",
+    "audio_seconds": 9.14,
+    "scene_frames": 291
+  },
+  {
+    "scene": "journey",
+    "original": "Cụ thể, trợ lý AI giúp bạn làm gì? Tự gom ghi chú thành biên bản họp, phân tích bảng doanh số, soạn email chuẩn và đóng gói việc lặp lại — giảm tới bảy mươi phần trăm thời gian làm tay.",
+    "vi_tts_phonetic": "Cụ thể, trợ lý ây ai giúp bạn làm gì? Tự gom ghi chú thành biên bản họp, phân tích bảng doanh số, soạn i meo chuẩn và đóng gói việc lặp lại — giảm tới bảy mươi phần trăm thời gian làm tay.",
+    "audio_seconds": 8.35,
+    "scene_frames": 268
+  },
+  {
+    "scene": "crossAde",
+    "original": "Mục tiêu rất rõ ràng: chỉ sau bốn mươi phút, ai cũng có trợ lý AI làm việc thật trên Antigravity, Claude hay ChatGPT — kèm đèn giao thông bảo mật giữ an toàn tuyệt đối cho dữ liệu công ty.",
+    "vi_tts_phonetic": "Mục tiêu rất rõ ràng: chỉ sau bốn mươi phút, ai cũng có trợ lý ây ai làm việc thật trên en ti gờ ra vi ti, cờ lót hay chát gi pi ti — kèm đèn giao thông bảo mật giữ an toàn tuyệt đối cho dữ liệu công ty.",
+    "audio_seconds": 8.04,
+    "scene_frames": 258
+  },
+  {
+    "scene": "outro",
+    "original": "Chấm dứt làm việc thủ công ngay hôm nay. Chỉ cần mở AI App và nhắn: Bắt đầu onboard cho tôi!",
+    "vi_tts_phonetic": "Chấm dứt làm việc thủ công ngay hôm nay. Chỉ cần mở ây ai áp và nhắn: Bắt đầu on bo cho tôi!",
+    "audio_seconds": 4.92,
+    "scene_frames": 165
+  }
+]

@@ -1,0 +1,10 @@
+Khu_Vuc,Nhom_San_Pham,Nhan_Su_Phu_Trach,Chi_Tieu_Trieu_VND,Thuc_Dat_Trieu_VND,So_Don_Hang,Ty_Le_Huy_Phan_Tram,Ghi_Chu
+Mien_Bac,Goi_Co_Ban,An,300,325,42,2.1,Vuot chi tieu nho khach gia han
+Mien_Bac,Goi_Doanh_Nghiep,An,500,480,15,3.5,Co 2 hop dong doi ky sang T12
+Mien_Trung,Goi_Co_Ban,Binh,200,195,28,4.0,On dinh
+Mien_Trung,Goi_Doanh_Nghiep,Binh,350,210,7,14.2,Khach phan nan cham trien khai ky thuat
+Mien_Nam,Goi_Co_Ban,Chi,400,445,61,1.8,Tang truong tot tu kenh gioi thieu
+Mien_Nam,Goi_Doanh_Nghiep,Chi,650,690,22,2.0,Ky duoc 1 khach hang lon moi
+Mien_Nam,Dich_Vu_Mo_Rong,Dung,250,120,11,9.5,Thieu tai lieu bao gia moi
+Mien_Bac,Dich_Vu_Mo_Rong,An,200,,9,5.0,Chua cap nhat so thuc dat
+Mien_Trung,Dich_Vu_Mo_Rong,Binh,150,162,14,2.8,Dat tot

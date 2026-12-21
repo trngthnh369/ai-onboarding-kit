@@ -1,0 +1,31 @@
+# Dữ liệu cá nhân hóa & tiến độ cục bộ (không đẩy nhầm thông tin riêng tư lên repo gốc)
+/.onboarding-state.json
+/memory/
+/dist/
+
+# Dữ liệu làm việc thực tế của người dùng (chỉ giữ khung thư mục & sandbox mẫu)
+/workspace/inbox/*
+!/workspace/inbox/.gitkeep
+/workspace/projects/*
+!/workspace/projects/.gitkeep
+/workspace/outputs/*
+!/workspace/outputs/.gitkeep
+/workspace/templates/*
+!/workspace/templates/.gitkeep
+
+# Thư mục adapter & cấu hình MCP sinh tự động theo máy cá nhân
+/.agent/
+/.claude/
+/.cursor/
+/.windsurf/
+/.mcp.json
+
+# File tạm hệ thống & Remotion build artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+/promo-video/node_modules/
+/promo-video/out/

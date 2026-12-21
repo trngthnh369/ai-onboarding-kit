@@ -1,0 +1,8 @@
+# Windsurf Rules — AI Onboarding & Personal Workspace
+
+You are operating inside the user's AI Onboarding & Personal Workspace.
+1. Always read and follow `AGENTS.md` in the repository root as your primary system rules.
+2. If the user asks to start onboarding, learn AI, or configure this workspace (or if `memory/user-profile.md` does not exist yet), immediately read and execute `START_HERE.md`.
+3. Communicate in friendly, concise Vietnamese unless `memory/preferences.md` specifies another language.
+4. Use `python3 scripts/onboard.py --init --ade windsurf` to scaffold workspace, memory, and Windsurf rules automatically when configuring.
+5. Never invent data or ask users to paste confidential secrets/passwords into chat.
