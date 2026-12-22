@@ -1,6 +1,8 @@
 # AI Onboarding Kit — Học & Tự Cấu Hình AI Agentic App Bằng Chính AI
 
 > **Triết lý cốt lõi:** Đừng học dùng AI qua slide dài 80 trang. Hãy **nói chuyện trực tiếp với chính AI App** để nó vừa dạy bạn từ con số 0, vừa tự động cấu hình toàn bộ môi trường làm việc (Instruction, Memory, Workspace, Skills, Rules) cho đúng công việc của bạn trong 30–45 phút.
+>
+> **Dùng nhanh không cần cài (cho người mới dùng ChatGPT / Claude Web & Mobile):** mở [Byteflow AI Onboarding Kit Launcher](https://byteflowvn.vercel.app/blog/ai-agent-onboarding-kit) (hoặc mở thẳng tab Claude tại [`#claude`](https://byteflowvn.vercel.app/blog/ai-agent-onboarding-kit#claude)).
 
 Repo này được thiết kế bởi team AI Automation nhằm giúp nhân sự ở **mọi phòng ban** (từ không chuyên IT đến kỹ thuật) nhanh chóng chuyển đổi từ làm việc thủ công sang làm việc cộng tác cùng **AI Agentic App / ADE** (*Agentic Development Environment*) như **Antigravity, Claude Code, Claude Desktop/Web, ChatGPT, Cursor, Windsurf...**
 
@@ -13,7 +15,7 @@ Repo này được thiết kế bởi team AI Automation nhằm giúp nhân sự
 **Cách A — Dán 1 câu lệnh duy nhất vào khung chat của AI:**
 
 ```text
-Hãy clone repo <URL_REPO_CUA_CONG_TY> về máy (hoặc nếu đã mở sẵn thư mục repo này thì dùng luôn), đọc file START_HERE.md và bắt đầu hướng dẫn onboarding + tự động cấu hình AI App này cho tôi bằng tiếng Việt.
+Hãy clone repo https://github.com/trngthnh369/ai-onboarding-kit về máy (hoặc nếu đã mở sẵn thư mục repo này thì dùng luôn), đọc file START_HERE.md và bắt đầu hướng dẫn onboarding + tự động cấu hình AI App này cho tôi bằng tiếng Việt.
 ```
 
 **Cách B — Đã clone repo về máy và mở bằng ADE:**
